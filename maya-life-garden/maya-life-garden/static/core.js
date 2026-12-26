@@ -1,5 +1,5 @@
 "use strict";
-const APP_NAME = "Maya: My Life Garden"; // change the app name here
+const APP_NAME = "Fit.1: My Life Dashboard"; // change the app name here
 let S = {};
 const $ = (q, el = document) => el.querySelector(q);
 const $$ = (q, el = document) => [...el.querySelectorAll(q)];
@@ -7,7 +7,7 @@ const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-const DEFAULTS = {name: "", theme: "dusk", dayStart: 0, waterTarget: 2000, glass: 250, sleepGoal: 8,
+const DEFAULTS = {name: "", theme: "purple", dayStart: 0, waterTarget: 2000, glass: 250, sleepGoal: 8,
   motion: false, sound: false, scene: "auto", currency: "₹", year: null, pattern: [4, 4, 6, 0], minutes: 1, nav: true};
 const cfg = () => ({...DEFAULTS, ...(S.settings?.main || {})});
 
