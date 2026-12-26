@@ -150,7 +150,7 @@ settings() {
   const num = (k, l, step = 1, min = 0) => `<label>${l}<input type="number" name="${k}" value="${c[k] ?? ""}" step="${step}" min="${min}" required></label>`;
   return head("Settings", "Make it yours", "") +
   `<div class="dash two"><form class="card" data-form="settings"><h2>Preferences</h2><label>Your name<input name="name" value="${esc(c.name)}"></label>
-  <label>Theme<select name="theme">${["dusk", "forest", "rose", "ocean"].map(t => `<option ${c.theme === t ? "selected" : ""}>${t}</option>`).join("")}</select></label>
+  <label>Theme<select name="theme">${["purple", "dusk", "forest", "rose", "ocean"].map(t => `<option ${c.theme === t ? "selected" : ""}>${t}</option>`).join("")}</select></label>
   ${num("waterTarget", "Daily water target (ml)", 50, 250)}${num("glass", "Glass size (ml)", 10, 50)}${num("sleepGoal", "Sleep goal (hours)", .5, 1)}${num("dayStart", "New day starts at (hour, 0–6)")}
   <label>Books per year<input type="number" name="bookGoal" min="1" value="${c.bookGoal || 24}"></label><label>Currency symbol<input name="currency" value="${esc(c.currency)}" maxlength="3"></label>
   <label class="check"><input type="checkbox" name="motion" ${c.motion ? "checked" : ""}>Reduce motion</label><div class="row end"><button class="btn">Save settings</button></div></form>
