@@ -135,6 +135,13 @@ const ACTIONS = {
   addHabit: () => editHabit(), editHabit: el => editHabit(el.dataset.id),
   pour(el) { poured = Date.now(); put("water", uid(), {date: today(), ml: +el.dataset.ml, at: new Date().toISOString()}); setTimeout(render, 1450); },
   undoWater() { const last = waterEntries(today()).at(-1); if (last) del("water", last.id); },
+  resetWater() {
+    const entries = waterEntries(today());
+    if (!entries.length) return;
+    if (!confirm("Reset today's water total? This removes only today's water entries.")) return;
+    commit(entries.map(w => ({op: "del", c: "water", id: w.id})));
+    toast("Today's water total reset");
+  },
   customWater: () => openForm("Add water", [{name: "ml", label: "Amount in ml", type: "number", value: 300, required: true}],
     v => { if (v.ml <= 0 || v.ml > 3000) { toast("Enter between 1 and 3000 ml.", true); return false; } ACTIONS.pour({dataset: {ml: v.ml}}); }),
   waterLog() {

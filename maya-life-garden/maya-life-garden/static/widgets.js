@@ -32,7 +32,7 @@ function waterCard() {
   ${pct > 8 ? [70, 98, 122].map((x, i) => `<rect class="ice" style="animation-delay:${-i}s" x="${x}" y="-6" width="20" height="18" rx="5" fill="#fff" opacity=".6"/>`).join("") : ""}</g></g>
   <path d="M46 68h108l-14 143q-1 10-11 10H71q-10 0-11-10z" fill="#ffffff0d" stroke="#e8f4ff99" stroke-width="3"/></svg>
   <div class="row"><button class="btn ghost" data-act="undoWater" aria-label="Remove last drink" ${ml ? "" : "disabled"}>−</button><button class="btn water-btn grow" data-act="pour" data-ml="${c.glass}">+ Pour a glass</button></div>
-  <div class="row wrap chips">${[150, 250, 500].map(n => `<button class="chip" data-act="pour" data-ml="${n}">${n} ml</button>`).join("")}<button class="chip" data-act="customWater">Custom</button><button class="chip" data-act="waterLog">Log</button></div></section>`;
+  <div class="row wrap chips"><button class="chip" data-act="pour" data-ml="250">+250 ml</button><button class="chip" data-act="pour" data-ml="500">+500 ml</button><button class="chip" data-act="customWater">Custom</button><button class="chip" data-act="waterLog">Log</button><button class="chip" data-act="resetWater" ${ml ? "" : "disabled"}>Reset today</button></div></section>`;
 }
 function feelCard() {
   const k = get("checkins", today()) || {};
