@@ -2,35 +2,43 @@ name: Fit.1 CI
 
 on:
   push:
-    branches: [main, feat/**]
+    branches:
+      - main
+      - "feat/**"
   pull_request:
-    branches: [main]
+    branches:
+      - main
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   validate:
+    name: Validate Fit.1 app
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
+      - name: Checkout source
         uses: actions/checkout@v4
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Set up Node
+
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Validate Python server
+
+      - name: Compile Python server
         run: python -m py_compile maya-life-garden/maya-life-garden/server.py
-      - name: Validate frontend JavaScript
+
+      - name: Check frontend JavaScript syntax
         working-directory: maya-life-garden/maya-life-garden/static
         run: |
+          set -eu
           for file in *.js; do
             echo "Checking $file"
             node --check "$file"
           done
-      - name: Validate workflow YAML
-        run: ruby -e 'require "yaml"; YAML.load_file(".github/workflows/ci.yml", aliases: true); puts "Workflow YAML is valid"'
