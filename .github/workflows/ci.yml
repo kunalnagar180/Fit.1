@@ -1,4 +1,4 @@
-name: Fit.1 CI
+name: Fit.1 CI and Download
 
 on:
   push:
@@ -14,8 +14,8 @@ permissions:
   contents: read
 
 jobs:
-  validate:
-    name: Validate Fit.1 app
+  validate-and-package:
+    name: Validate and package Fit.1
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
@@ -42,3 +42,17 @@ jobs:
             echo "Checking $file"
             node --check "$file"
           done
+
+      - name: Package phone and desktop app
+        run: |
+          mkdir -p dist
+          cd maya-life-garden
+          zip -r ../dist/Fit.1-app.zip maya-life-garden
+
+      - name: Upload downloadable app package
+        uses: actions/upload-artifact@v4
+        with:
+          name: Fit.1-app
+          path: dist/Fit.1-app.zip
+          if-no-files-found: error
+          retention-days: 30
