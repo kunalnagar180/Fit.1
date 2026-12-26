@@ -1,4 +1,4 @@
-# Maya: My Life Garden
+# Fit.1 — Personal Life Dashboard
 
 ## Run it (VS Code terminal, inside this folder)
     python server.py
@@ -13,10 +13,16 @@ There is nothing to install: it needs only Python 3.9 or newer. There is no buil
 - Nothing is sent to the internet. Picture cards added by web address load from that website.
 - To keep the data somewhere else, set the `MAYA_DATA` environment variable to a folder.
 
-## Features
-Today dashboard with a garden that blooms as habits are done; habits (add, edit, reorder, timers, past days, streaks);
-water; sleep; mood and journal; life balance; breathing; goals with milestones; calendar; bookshelf; money log;
-vision board; notes; Sunday reset; progress charts and heatmap; themes, reminders, export, import and backups.
+## Core Fit.1 features
+- Habits: add, edit, complete, reset, reorder, timers, past-day logs and streaks.
+- Goals: create goals, update numeric progress or milestone progress, complete and archive.
+- Water: quick-add 250 ml or 500 ml, custom amounts, undo the last entry, view the log, and reset today's entries (with confirmation).
+- Journal: save dated entries, mood, energy, reflections and gratitude.
+- Sleep: record bedtime, wake-up time, hours and sleep quality.
+- Mood: save daily mood check-ins.
+- Calendar: add, edit and view dated events.
+- Settings: save your name, theme, daily water target and sleep target.
+- Additional existing sections: life balance, breathing, bookshelf, money log, vision board, notes, Sunday reset, progress charts, reminders, export/import and backups.
 
 ## Limits
 - Single user on one computer. No login, cloud sync or phone app.
