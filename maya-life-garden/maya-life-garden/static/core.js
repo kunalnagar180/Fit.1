@@ -19,14 +19,28 @@ async function api(path, options = {}) {
   return body;
 }
 let queue = Promise.resolve();
-async function load() { S = await api("/api/all"); }
+const NATIVE_APP = location.protocol === "capacitor:" || !!window.Capacitor?.isNativePlatform?.();
+const LOCAL_KEY = "fit1-local-data-v1";
+async function load() {
+  if (NATIVE_APP) {
+    try { S = JSON.parse(localStorage.getItem(LOCAL_KEY) || "{}"); }
+    catch { S = {}; }
+    return;
+  }
+  S = await api("/api/all");
+}
 function commit(ops) {
   for (const o of ops) {
     S[o.c] ??= {};
     if (o.op === "del") delete S[o.c][o.id]; else S[o.c][o.id] = o.data;
   }
-  queue = queue.then(() => api("/api/ops", {method: "POST", body: JSON.stringify({ops})}))
-    .catch(async e => { toast("Not saved: " + e.message + ". Is server.py still running?", true); try { await load(); render(); } catch {} });
+  if (NATIVE_APP) {
+    try { localStorage.setItem(LOCAL_KEY, JSON.stringify(S)); }
+    catch { toast("Device storage is full. Export your data and remove large images.", true); }
+  } else {
+    queue = queue.then(() => api("/api/ops", {method: "POST", body: JSON.stringify({ops})}))
+      .catch(async e => { toast("Not saved: " + e.message + ". Is server.py still running?", true); try { await load(); render(); } catch {} });
+  }
   render();
 }
 const put = (c, id, data) => commit([{op: "put", c, id, data}]);
