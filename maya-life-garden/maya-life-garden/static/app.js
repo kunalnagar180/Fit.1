@@ -135,6 +135,13 @@ const ACTIONS = {
   addHabit: () => editHabit(), editHabit: el => editHabit(el.dataset.id),
   pour(el) { poured = Date.now(); put("water", uid(), {date: today(), ml: +el.dataset.ml, at: new Date().toISOString()}); setTimeout(render, 1450); },
   undoWater() { const last = waterEntries(today()).at(-1); if (last) del("water", last.id); },
+  resetWater() {
+    const entries = waterEntries(today());
+    if (!entries.length) return;
+    if (!confirm("Reset today's water total? This removes only today's water entries.")) return;
+    commit(entries.map(w => ({op: "del", c: "water", id: w.id})));
+    toast("Today's water total reset");
+  },
   customWater: () => openForm("Add water", [{name: "ml", label: "Amount in ml", type: "number", value: 300, required: true}],
     v => { if (v.ml <= 0 || v.ml > 3000) { toast("Enter between 1 and 3000 ml.", true); return false; } ACTIONS.pour({dataset: {ml: v.ml}}); }),
   waterLog() {
@@ -182,13 +189,29 @@ const ACTIONS = {
       v => { setTimeout(() => ({"Glass of water": () => ACTIONS.pour({dataset: {ml: cfg().glass}}), Habit: () => editHabit(), Goal: () => editGoal(), Note: () => editNote(), Event: () => editEvent(), Book: () => editBook(), "Money entry": () => editMoney(), "Journal entry": () => { view.journalDate = today(); location.hash = "journal"; }})[v.what]()); });
   },
   async notify() { if (!("Notification" in window)) return toast("This browser has no notifications.", true); toast("Notifications: " + await Notification.requestPermission()); },
-  async backupNow() { try { await queue; await api("/api/backup", {method: "POST"}); toast("Backup made"); showBackups(); } catch (e) { toast(e.message, true); } },
+  async backupNow() {
+    try {
+      await queue;
+      if (NATIVE_APP) {
+        const blob = new Blob([JSON.stringify(S, null, 2)], {type: "application/json"});
+        const url = URL.createObjectURL(blob), a = document.createElement("a");
+        a.href = url; a.download = "fit1-backup.json"; a.click(); URL.revokeObjectURL(url);
+        toast("Backup exported");
+      } else { await api("/api/backup", {method: "POST"}); toast("Backup made"); showBackups(); }
+    } catch (e) { toast(e.message, true); }
+  },
   async restore(el) {
+    if (NATIVE_APP) { toast("Use Settings → Import to restore a Fit.1 backup."); return; }
     if (!confirm(`Restore "${el.dataset.v}"? Your current data is copied first.`)) return;
     try { await queue; await api("/api/restore", {method: "POST", body: JSON.stringify({name: el.dataset.v})}); await load(); render(); toast("Restored"); } catch (e) { toast(e.message, true); }
   },
   clear: () => openForm("Erase everything", [{name: "confirm", label: "Type DELETE to erase all your data. A safety copy is kept in backups.", required: true}],
-    async v => { await queue; await api("/api/clear", {method: "POST", body: JSON.stringify(v)}); await load(); render(); toast("Erased"); setTimeout(onboard, 100); }),
+    async v => {
+      await queue;
+      if (NATIVE_APP) { if (v.confirm !== "DELETE") { toast("Type DELETE to confirm.", true); return false; } S = {}; localStorage.removeItem(LOCAL_KEY); }
+      else { await api("/api/clear", {method: "POST", body: JSON.stringify(v)}); await load(); }
+      render(); toast("Erased"); setTimeout(onboard, 100);
+    }),
 };
 const CHANGES = {
   energy: el => { checkin({energy: +el.value}); toast("Energy saved"); },
@@ -202,7 +225,15 @@ const CHANGES = {
   async import(el) {
     const file = el.files[0];
     if (!file || !confirm("Importing replaces your current data (a safety copy is made first). Continue?")) return;
-    try { await queue; await api("/api/import", {method: "POST", body: await file.text()}); await load(); render(); toast("Imported"); } catch (e) { toast(e.message, true); }
+    try {
+      await queue;
+      if (NATIVE_APP) {
+        const imported = JSON.parse(await file.text());
+        if (!imported || typeof imported !== "object" || Array.isArray(imported)) throw new Error("Invalid Fit.1 backup file.");
+        S = imported; localStorage.setItem(LOCAL_KEY, JSON.stringify(S));
+      } else { await api("/api/import", {method: "POST", body: await file.text()}); await load(); }
+      render(); toast("Imported");
+    } catch (e) { toast(e.message, true); }
   },
 };
 const FORMS = {

@@ -1,0 +1,9 @@
+{
+  "appId": "com.fitone.app",
+  "appName": "Fit.1",
+  "webDir": "maya-life-garden/maya-life-garden/static",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
