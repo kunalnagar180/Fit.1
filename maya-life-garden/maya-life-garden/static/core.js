@@ -19,7 +19,7 @@ async function api(path, options = {}) {
   return body;
 }
 let queue = Promise.resolve();
-const NATIVE_APP = location.protocol === "capacitor:" || !!window.Capacitor?.isNativePlatform?.();
+const NATIVE_APP = location.protocol === "capacitor:" || (location.hostname === "localhost" && location.protocol === "https:") || !!window.Capacitor?.isNativePlatform?.();
 const LOCAL_KEY = "fit1-local-data-v1";
 async function load() {
   if (NATIVE_APP) {
