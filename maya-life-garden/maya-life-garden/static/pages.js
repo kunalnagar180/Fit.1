@@ -156,7 +156,7 @@ settings() {
   <label class="check"><input type="checkbox" name="motion" ${c.motion ? "checked" : ""}>Reduce motion</label><div class="row end"><button class="btn">Save settings</button></div></form>
   <div class="stack"><section class="card"><h2>Your data and backups</h2><div id="backups"><p class="muted">Loading…</p></div></section>
   <section class="card"><h2>Export, import, erase</h2><p class="muted">An export is one file with everything, including pictures. Keep a copy on Google Drive or a pen drive.</p>
-  <div class="row wrap"><a class="btn" href="/api/export" download>Export my data</a><label class="btn ghost">Import a file<input type="file" accept=".json" data-change="import" hidden></label><button class="btn danger" data-act="clear">Erase everything</button></div></section>
+  <div class="row wrap"><button class="btn" type="button" data-act="backupNow">Export my data</button><label class="btn ghost">Import a file<input type="file" accept=".json" data-change="import" hidden></label><button class="btn danger" data-act="clear">Erase everything</button></div></section>
   <section class="card"><h2>Reminders</h2><p class="muted">Set a time on any habit. Reminders appear while the app is open in your browser.</p><button class="btn ghost" data-act="notify">Allow browser notifications</button></section></div></div>`;
 },
 };
