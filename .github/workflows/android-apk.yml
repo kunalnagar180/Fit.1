@@ -63,7 +63,7 @@ jobs:
           for file in maya-life-garden/maya-life-garden/static/*.js; do node --check "$file"; done
       - name: Copy Fit.1 web app into Android project
         run: npx cap sync android
-      - name: Build debug APK
+      # Launcher artwork is generated from android-assets/fit1-icon.jpg above.\n      - name: Build debug APK
         working-directory: android
         run: chmod +x gradlew && ./gradlew assembleDebug
       - name: Upload APK
