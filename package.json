@@ -15,6 +15,6 @@
     "esbuild": "^0.25.0"
   },
   "scripts": {
-    "build": "esbuild native-notifications-entry.js --bundle --format=iife --outfile=maya-life-garden/maya-life-garden/static/native-notifications-bundle.js"
+    "build": "esbuild native-notifications-entry.js native-data-entry.js --bundle --format=iife --outdir=maya-life-garden/maya-life-garden/static --outbase=."
   }
 }
