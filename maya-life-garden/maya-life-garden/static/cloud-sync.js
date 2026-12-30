@@ -11,7 +11,7 @@
   const merge = (local, remote) => {
     const out = {...(remote || {})};
     for (const [collection, values] of Object.entries(local || {})) {
-      if (values && typeof values === "object" && !Array.isArray(values)) out[collection] = {...(out[collection] || {}), ...values};
+      if (values && typeof values === "object" && !Array.isArray(values)) out[collection] = {...values, ...(out[collection] || {})};
       else if (!(collection in out)) out[collection] = values;
     }
     return out;
