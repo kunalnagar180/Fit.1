@@ -26,7 +26,7 @@ jobs:
           java-version: "21"
       - name: Install Capacitor
         run: npm install
-      - name: Generate Android project
+      - name: Bundle native notification plugin\n        run: npm run build\n      - name: Generate Android project
         run: npx cap add android
       - name: Check JavaScript syntax
         run: |
