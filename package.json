@@ -9,6 +9,10 @@
     "@capacitor/local-notifications": "^7.0.2"
   },
   "devDependencies": {
-    "@capacitor/cli": "^7.4.3"
+    "@capacitor/cli": "^7.4.3",
+    "esbuild": "^0.25.0"
+  },
+  "scripts": {
+    "build": "esbuild native-notifications-entry.js --bundle --format=iife --outfile=maya-life-garden/maya-life-garden/static/native-notifications-bundle.js"
   }
 }
