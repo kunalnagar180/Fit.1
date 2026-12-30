@@ -28,7 +28,10 @@ jobs:
         run: npm install
       - name: Generate Android project
         run: npx cap add android
-      - name: Check JavaScript syntax\n        run: |\n          for file in maya-life-garden/maya-life-garden/static/*.js; do node --check "$file"; done\n      - name: Copy Fit.1 web app into Android project
+      - name: Check JavaScript syntax
+        run: |
+          for file in maya-life-garden/maya-life-garden/static/*.js; do node --check "$file"; done
+      - name: Copy Fit.1 web app into Android project
         run: npx cap sync android
       - name: Build debug APK
         working-directory: android
