@@ -2,7 +2,7 @@ name: Fit.1 Android APK
 
 on:
   push:
-    branches: [feat/android-apk]
+    branches: [feat/android-apk, feat/fit1-user-feedback-fixes]
   pull_request:
     branches: [main]
 
@@ -28,7 +28,7 @@ jobs:
         run: npm install
       - name: Generate Android project
         run: npx cap add android
-      - name: Copy Fit.1 web app into Android project
+      - name: Check JavaScript syntax\n        run: |\n          for file in maya-life-garden/maya-life-garden/static/*.js; do node --check "$file"; done\n      - name: Copy Fit.1 web app into Android project
         run: npx cap sync android
       - name: Build debug APK
         working-directory: android
