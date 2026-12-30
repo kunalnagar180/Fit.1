@@ -33,10 +33,10 @@ function scene() {
   <g class="par" data-depth="4">${night || name === "dusk" ? dots(50, "#fff", 1, "twinkle") : ""}
   ${night ? `<circle cx="690" cy="72" r="46" fill="#fff" opacity=".12"/><circle cx="690" cy="72" r="24" fill="#fdf6e3"/>` : `<g class="sun"><circle cx="820" cy="${name === "day" ? 70 : 150}" r="26" fill="#ffe9ad"/><circle cx="820" cy="${name === "day" ? 70 : 150}" r="48" fill="#ffe9ad" opacity=".25"/></g>`}
   ${cloud(120, 80, 1)}${cloud(520, 108, 2)}${cloud(790, 45, 3)}
-  ${night ? "" : `<g class="float"><g transform="translate(610 70)"><ellipse rx="17" ry="21" fill="#f3e1d3"/><path d="M-6 -20q-9 20 0 40M6 -20q9 20 0 40" stroke="#d9788a" stroke-width="5" fill="none"/><path d="M-9 17l5 14M9 17l-5 14" stroke="#553" /><rect x="-5" y="30" width="10" height="8" fill="#7a4e3a"/></g></g>`}</g>
+  ${`<g class="hot-air-balloon ${night ? "balloon-night" : ""}" transform="translate(610 62)"><path d="M-4 22L-7 48M4 22L7 48" stroke="#6b493d" stroke-width="1.5"/><path d="M-9 47h18l-2 10H-7z" fill="#8a5a3b"/><path d="M0-28C-20-28-29-10-27 7c2 17 14 26 27 26S25 24 27 7C29-10 20-28 0-28Z" fill="#f3e1d3" stroke="#fff" stroke-width="1"/><path d="M-15-22Q-4 0-8 27M15-22Q4 0 8 27" stroke="#d9788a" stroke-width="7" fill="none"/><path d="M-22 3Q0 12 22 3" stroke="#f7c36a" stroke-width="6" fill="none"/></g>`}</g>
   <g class="par" data-depth="8"><path d="M0 205q150-55 330-12t330-8t340 0V300H0z" fill="${far}"/>
   <path d="M0 200q500-16 1000 0v26q-500 14-1000 0z" fill="${c}" opacity=".55"/>
-  <path class="boat" d="M430 208h30l-6 8h-19zM446 206v-20l12 18z" fill="#fbf3e8"/></g>
+  <g class="boat"><path d="M430 208h30l-6 8h-19z" fill="#fbf3e8"/><path d="M446 206v-20l12 18z" fill="#fbf3e8"/></g></g>
   <g class="par" data-depth="12"><path d="M-20 232q200-42 400-8t380-22t260 14V320H-20z" fill="${mid}"/>
   ${[30, 55, 82, 118, 690, 722, 905, 935, 968].map((x, i) => tree(x, 34 + (i % 3) * 12)).join("")}
   <g transform="translate(790 176)"><rect y="16" width="44" height="28" fill="#2b2238"/><path d="M-7 18L22-4L51 18z" fill="#4a2f45"/><rect x="33" y="-2" width="6" height="12" fill="#4a2f45"/><rect class="twinkle" x="8" y="24" width="10" height="10" fill="#ffd27d"/><rect x="27" y="26" width="9" height="18" fill="#ffb466"/></g></g>
