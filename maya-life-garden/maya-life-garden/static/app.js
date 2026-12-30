@@ -192,13 +192,20 @@ const ACTIONS = {
   async backupNow() {
     try {
       await queue;
+      const json = JSON.stringify(S, null, 2);
       if (NATIVE_APP) {
-        const blob = new Blob([JSON.stringify(S, null, 2)], {type: "application/json"});
+        const native = window.FitNativeData;
+        if (!native?.exportBackup) throw new Error("Backup service is not available. Please update the app and try again.");
+        await native.exportBackup(json);
+        toast("Backup ready. Choose where to save or share it.");
+      } else {
+        const blob = new Blob([json], {type: "application/json"});
         const url = URL.createObjectURL(blob), a = document.createElement("a");
-        a.href = url; a.download = "fit1-backup.json"; a.click(); URL.revokeObjectURL(url);
+        a.href = url; a.download = "fit1-backup.json"; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
         toast("Backup exported");
-      } else { await api("/api/backup", {method: "POST"}); toast("Backup made"); showBackups(); }
-    } catch (e) { toast(e.message, true); }
+      }
+    } catch (e) { toast(e.message || "Could not export backup.", true); }
   },
   async restore(el) {
     if (NATIVE_APP) { toast("Use Settings → Import to restore a Fit.1 backup."); return; }
