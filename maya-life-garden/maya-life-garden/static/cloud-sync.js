@@ -91,7 +91,7 @@
     const settings=window.PAGES?.settings;
     if(!settings || settings.__fit1CloudWrapped)return;
     const original=settings;
-    const wrapped=function(){const html=original();return html.replace('<div class="stack"><section class="card"><h2>Your data and backups</h2>','<div class="stack"><section class="card" id="fit1AccountPanel"><h2>Fit.1 account & cloud sync</h2><p class="muted">Loading account…</p></section><section class="card"><h2>Your data and backups</h2>');};
+    const wrapped=function(){const html=original();setTimeout(renderAccount,0);return html.replace('<div class="stack"><section class="card"><h2>Your data and backups</h2>','<div class="stack"><section class="card" id="fit1AccountPanel"><h2>Fit.1 account & cloud sync</h2><p class="muted">Loading account…</p></section><section class="card"><h2>Your data and backups</h2>');};
     wrapped.__fit1CloudWrapped=true; PAGES.settings=wrapped;
   }
   const start=async()=>{
