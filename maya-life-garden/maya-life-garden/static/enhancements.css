@@ -1,0 +1,13 @@
+/* Feedback refinements: gentle garden motion and daily checklist. */
+.hot-air-balloon{transform-box:fill-box;transform-origin:50% 50%;animation:balloon-drift 6s ease-in-out infinite}
+.balloon-night{animation:balloon-rise 13s ease-in forwards}
+.boat{transform-box:fill-box;transform-origin:50% 80%;animation:boat-sail 12s ease-in-out infinite alternate}
+@keyframes balloon-drift{0%,100%{translate:0 0;rotate:-2deg}50%{translate:7px -10px;rotate:2deg}}
+@keyframes balloon-rise{0%{translate:0 0;opacity:1}70%{translate:18px -260px;opacity:1}100%{translate:24px -390px;opacity:0}}
+@keyframes boat-sail{0%{translate:-8px 1px;rotate:-2deg}50%{translate:18px -3px;rotate:1deg}100%{translate:45px 1px;rotate:-1deg}}
+.todo-summary .bar{height:9px;margin:12px 0}
+.todo-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 4px;border-bottom:1px solid var(--line)}
+.todo-item:last-child{border:0}.todo-item .check{flex:1;margin:0}.todo-item .check input{width:18px;height:18px;accent-color:var(--accent)}
+.todo-item.completed span{text-decoration:line-through;opacity:.55}
+.reminder-card{border-color:#a855f755}
+@media(prefers-reduced-motion:reduce){.hot-air-balloon,.boat{animation:none!important}}
