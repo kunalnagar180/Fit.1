@@ -40,14 +40,14 @@
     const c = cfg();
     if (!enabled) {
       try {
-        const plugin = window.Capacitor?.Plugins?.LocalNotifications;
+        const plugin = (window.FitLocalNotifications || window.Capacitor?.Plugins?.LocalNotifications);
         if (plugin) await plugin.cancel({notifications:[{id:7101}]});
       } catch (_) {}
       setCfg({dailyReminderEnabled:false,dailyReminderTime:time});
       toast("Daily reminder turned off");
       return;
     }
-    const plugin = window.Capacitor?.Plugins?.LocalNotifications;
+    const plugin = (window.FitLocalNotifications || window.Capacitor?.Plugins?.LocalNotifications);
     if (!plugin) {
       toast("Native notification service is unavailable. Please install the updated Fit.1 APK.", true);
       return;
@@ -108,7 +108,7 @@
   // Rehydrate the native reminder on app launch, so edits/restarts do not lose the schedule.
   document.addEventListener("DOMContentLoaded", () => {});
   const restoreReminder = async () => {
-    const c = cfg(), plugin = window.Capacitor?.Plugins?.LocalNotifications;
+    const c = cfg(), plugin = (window.FitLocalNotifications || window.Capacitor?.Plugins?.LocalNotifications);
     if (!NATIVE_APP || !c.dailyReminderEnabled || !plugin) return;
     try {
       const [hour,minute] = (c.dailyReminderTime || "20:00").split(":").map(Number);
@@ -116,4 +116,5 @@
     } catch (e) { console.warn("Could not restore daily reminder",e); }
   };
   setTimeout(restoreReminder, 1200);
+  render();
 })();
