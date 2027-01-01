@@ -25,6 +25,13 @@ function moodCalendar() {
 const PAGES = {
 today() {
   const d = today(), h = new Date().getHours(), c = cfg();
+  const tasks = all("todos").filter(t => t.date === d).sort((a,b) => (a.order || 0) - (b.order || 0));
+  const taskDone = tasks.filter(t => t.done).length;
+  const todoPanel = `<section class="card dashboard-todo"><header><div><small>DAILY FOCUS</small><h2>Today's To-Do</h2></div><a class="mini" href="#todo">View all →</a></header>
+    <div class="row between"><span class="muted">${taskDone} of ${tasks.length} completed</span><b>${tasks.length ? Math.round(taskDone/tasks.length*100) : 0}%</b></div>
+    <div class="bar"><i style="width:${tasks.length ? taskDone/tasks.length*100 : 0}%"></i></div>
+    ${tasks.slice(0,4).map(t => `<div class="todo-item ${t.done ? "completed" : ""}"><button class="todo-tick" data-act="toggleTodo" data-id="${t.id}" aria-pressed="${!!t.done}">${t.done ? "✓" : ""}</button><span class="grow">${esc(t.title)}</span></div>`).join("") || empty("Add a few meaningful targets for today.")}
+    <button class="btn ghost" data-act="addTodo">＋ Add a daily target</button></section>`;
   const greet = h < 5 ? "Good night" : h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
   return `<section class="hero">${scene()}<div class="hero-text"><h1>${greet}, ${esc(c.name || "friend")}</h1><p>${fmt(d)}. ${doneList(d).length} of ${habits().length} in bloom.</p>
   <button class="intention" data-act="intention">${esc(get("checkins", d)?.intention || get("intentions", d)?.text || "Set today's intention ✎")}</button></div>
@@ -32,7 +39,8 @@ today() {
   <span class="pill modes">${[["auto", "A"], ["dawn", "🌅"], ["day", "☀️"], ["dusk", "🌇"], ["night", "🌙"]].map(([v, l]) => `<button class="${c.scene === v ? "on" : ""}" data-act="scene" data-v="${v}" aria-label="${v} scene">${l}</button>`).join("")}</span></div></section>
   <div class="dash top-row">${habitsPanel()}<div class="stack">${waterCard()}${feelCard()}</div></div>
   ${dayStrip()}
-  <div class="dash three">${shelf()}${sleepCard()}${balanceCard()}</div>
+  <div class="dash two-one">${todoPanel}<div class="stack">${shelf()}${nextEvent()}</div></div>
+  <div class="dash three">${sleepCard()}${balanceCard()}${goalsPreview()}</div>
   <div class="dash three">${forestCard()}${breatheCard()}<section class="card consistency"><header><h2>Consistency</h2><a class="muted" href="#progress">Last 20 weeks</a></header>${heatmap(20)}</section></div>
   <div class="dash three">${goalsPreview()}${visionPreview()}${nextEvent()}</div>`;
 },
