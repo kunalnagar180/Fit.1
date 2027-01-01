@@ -153,3 +153,45 @@ dialog{background:var(--card);color:var(--text);border:1px solid #ffffff28;borde
 #menu{display:block;position:fixed;top:10px;left:10px;z-index:30;background:var(--card);border-radius:10px;padding:7px 13px;border:1px solid var(--line)}.hero{height:390px}.hero-tools{top:auto;bottom:10px;max-width:95%}.dots{display:none}.cal button{min-height:52px;padding:3px}}
 .still *,.still *::before,.still *::after{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+/* Fit.1 — cinematic night-garden desktop finish */
+:root{--bg:#080611;--card:#151020;--line:#a78bfa24;--text:#f8f3ff;--muted:#b8abc9;--accent:#b78aff}
+body[data-theme=purple]{background:radial-gradient(ellipse at 78% 0%,#281348 0,transparent 42%),radial-gradient(ellipse at 10% 80%,#17102c 0,transparent 38%),#080611}
+body[data-theme=purple] #nav{background:linear-gradient(180deg,#0d0818f5,#090611f7);border-right:1px solid #a78bfa25;box-shadow:12px 0 45px #0004}
+body[data-theme=purple] .brand{font-size:23px;color:#f1dcff;padding:12px 10px 18px}
+body[data-theme=purple] .brand span{filter:drop-shadow(0 0 10px #d68cff)}
+body[data-theme=purple] #nav a{padding:10px 12px;border-radius:12px;font-size:13px}
+body[data-theme=purple] #nav a.on{background:linear-gradient(110deg,#7c3aed66,#a855f71f);border:1px solid #c084fc35;box-shadow:inset 0 0 18px #a855f714,0 5px 18px #6d28d922}
+body[data-theme=purple] .quick{border-radius:12px;padding:11px 13px}
+body[data-theme=purple] #main{max-width:1640px;padding:24px 28px 50px}
+body[data-theme=purple] .hero{height:clamp(300px,34vw,420px);border:1px solid #c4a1ff36;box-shadow:0 22px 65px #05020d99,inset 0 0 90px #140827}
+body[data-theme=purple] .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090612b8 0%,#0906124a 48%,transparent 100%),linear-gradient(0deg,#0806118a,transparent 55%);pointer-events:none}
+body[data-theme=purple] .hero-text,body[data-theme=purple] .hero-tools{z-index:2}
+body[data-theme=purple] .hero-text{top:30px;left:30px}
+body[data-theme=purple] .hero-text h1{font-size:clamp(34px,4vw,54px);text-shadow:0 4px 25px #09030f}
+body[data-theme=purple] .hero-text p{font-size:14px;color:#eee1ff}
+body[data-theme=purple] .hero-tools{top:24px;right:24px}
+body[data-theme=purple] .card{background:linear-gradient(145deg,#1b1429ed,#100c1cf2);border:1px solid #b794f52b;border-radius:19px;box-shadow:0 12px 35px #03010845,inset 0 1px #ffffff0b}
+body[data-theme=purple] .card:hover{transform:translateY(-2px);border-color:#c084fc66;box-shadow:0 16px 38px #05020d88,0 0 22px #8b5cf61a}
+body[data-theme=purple] .card h2{color:#f2e8ff}
+body[data-theme=purple] .page-head{margin:10px 2px 22px}
+body[data-theme=purple] .page-head small{color:#c4a5ef;letter-spacing:.14em;text-transform:uppercase;font-size:10px;font-weight:700}
+body[data-theme=purple] .page-head h1{font-size:clamp(32px,3vw,42px)}
+body[data-theme=purple] .btn{background:linear-gradient(120deg,#c084fc,#8b5cf6);color:#160d22;box-shadow:0 5px 18px #8b5cf633}
+body[data-theme=purple] .btn.ghost{background:#ffffff0d;color:#eee2ff;border:1px solid #c4a1ff28;box-shadow:none}
+body[data-theme=purple] input,body[data-theme=purple] select,body[data-theme=purple] textarea{background:#0b0813;border-color:#b794f52b}
+body[data-theme=purple] .daystrip{border:1px solid #c4a1ff2b;box-shadow:0 10px 28px #05020d66}
+body[data-theme=purple] .habit{border-color:#c4a1ff25}
+body[data-theme=purple] .habit.done{background:linear-gradient(145deg,#332044,#171020);box-shadow:0 0 24px #c084fc24}
+body[data-theme=purple] .water,body[data-theme=purple] .sleep,body[data-theme=purple] .forest,body[data-theme=purple] .breathe,body[data-theme=purple] .shelf{border-color:#c4a1ff2b}
+body[data-theme=purple] .pill{border:1px solid #d8b4fe22;backdrop-filter:blur(12px)}
+body[data-theme=purple] .line:hover{background:#ffffff08;border-radius:9px}
+body[data-theme=purple] .board figure{box-shadow:0 10px 28px #0008}
+body[data-theme=purple] .empty{color:#b8abc9}
+.todo-item{transition:background .2s,padding .2s}.todo-item:hover{background:#ffffff08;padding-left:10px;padding-right:10px;border-radius:10px}
+.hot-air-balloon{filter:drop-shadow(0 5px 10px #160b2a66)}
+.boat{filter:drop-shadow(0 3px 5px #08061188)}
+.scene .sun{filter:drop-shadow(0 0 20px #ffe9ad88)}
+@media(min-width:1500px){body[data-theme=purple] #main{margin-right:auto;margin-left:200px}.top-row{grid-template-columns:minmax(0,2fr) minmax(280px,.9fr)}}
+@media(max-width:760px){body[data-theme=purple] #main{padding:60px 10px 20px}}
