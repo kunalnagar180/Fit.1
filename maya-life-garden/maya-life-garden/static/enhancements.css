@@ -11,3 +11,10 @@
 .todo-item.completed span{text-decoration:line-through;opacity:.55}
 .reminder-card{border-color:#a855f755}
 @media(prefers-reduced-motion:reduce){.hot-air-balloon,.boat{animation:none!important}}
+
+.dashboard-todo{padding:18px 20px;margin:0 0 14px;background:linear-gradient(115deg,#211331ed,#110d1df2)!important}
+.dashboard-todo header small{font-size:10px;letter-spacing:.14em;color:#c9a5f4;font-weight:700}
+.dashboard-todo .todo-item{padding:7px 3px}
+.dashboard-todo .todo-tick{width:22px;height:22px;flex:none;border:1px solid #c4a1ff70;border-radius:7px;color:#fff;background:#ffffff08;font-weight:700}
+.dashboard-todo .todo-tick[aria-pressed=true]{background:linear-gradient(130deg,#c084fc,#7c3aed);border-color:transparent;box-shadow:0 0 12px #a855f755}
+.dashboard-todo>.btn{margin-top:10px}
