@@ -1,0 +1,48 @@
+name: Build Fit.1 for Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feat/fit1-user-feedback-fixes
+    paths:
+      - 'maya-life-garden/maya-life-garden/**'
+      - '.github/workflows/build-windows.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Check out Fit.1
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install desktop packaging tools
+        working-directory: maya-life-garden/maya-life-garden
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-desktop.txt
+
+      - name: Build standalone executable
+        working-directory: maya-life-garden/maya-life-garden
+        run: >
+          pyinstaller --noconfirm --clean --onefile --windowed
+          --name Fit1
+          --add-data "static;static"
+          --collect-all webview
+          desktop.py
+
+      - name: Publish Fit.1.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: Fit1-Windows-x64
+          path: maya-life-garden/maya-life-garden/dist/Fit1.exe
+          if-no-files-found: error
+          retention-days: 30

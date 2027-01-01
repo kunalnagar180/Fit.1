@@ -16,7 +16,7 @@ from datetime import datetime
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-APP_DIR = Path(__file__).resolve().parent
+APP_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 # Kept outside the project folder so replacing the code never deletes your data
 DATA_DIR = Path(os.environ.get("MAYA_DATA") or Path.home() / "MayaLifeGarden")
 DB = DATA_DIR / "garden.db"
@@ -98,13 +98,13 @@ def export_all():
     with connect() as c:
         images = [{"id": i, "mime": m, "base64": base64.b64encode(b).decode()}
                   for i, m, b in c.execute("SELECT id,mime,bytes FROM images")]
-    return {"app": "maya-life-garden", "version": 1, "exported": datetime.now().isoformat(),
+    return {"app": "fit1", "version": 1, "exported": datetime.now().isoformat(),
             "records": read_all(), "images": images}
 
 
 def import_all(doc):
-    if doc.get("app") != "maya-life-garden" or not isinstance(doc.get("records"), dict):
-        raise ValueError("This is not a Maya export file.")
+    if doc.get("app") not in ("fit1", "maya-life-garden") or not isinstance(doc.get("records"), dict):
+        raise ValueError("This is not a Fit.1 backup file.")
     # Validate and decode everything before touching the existing data
     rows = [(c, k, json.dumps(v), "imported") for c, items in doc["records"].items() for k, v in items.items()]
     images = []
@@ -163,7 +163,7 @@ class Handler(SimpleHTTPRequestHandler):
         if path == "/api/export":
             with LOCK:
                 return self.reply(export_all(), extra={
-                    "Content-Disposition": f'attachment; filename="maya-export-{datetime.now():%Y-%m-%d}.json"'})
+                    "Content-Disposition": f'attachment; filename="fit1-backup-{datetime.now():%Y-%m-%d}.json"'})
         if path.startswith("/img/"):
             with connect() as c:
                 row = c.execute("SELECT mime,bytes FROM images WHERE id=?", (path[5:],)).fetchone()
