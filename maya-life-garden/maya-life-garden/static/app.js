@@ -192,19 +192,9 @@ const ACTIONS = {
   async backupNow() {
     try {
       await queue;
-      const json = JSON.stringify(S, null, 2);
-      if (NATIVE_APP) {
-        const native = window.FitNativeData;
-        if (!native?.exportBackup) throw new Error("Backup service is not available. Please update the app and try again.");
-        await native.exportBackup(json);
-        toast("Backup ready. Choose where to save or share it.");
-      } else {
-        const blob = new Blob([json], {type: "application/json"});
-        const url = URL.createObjectURL(blob), a = document.createElement("a");
-        a.href = url; a.download = "fit1-backup.json"; a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1500);
-        toast("Backup exported");
-      }
+      // The server export includes all records and the image blobs, unlike the in-memory state.
+      window.location.href = "/api/export";
+      toast("Your complete Fit.1 backup is downloading");
     } catch (e) { toast(e.message || "Could not export backup.", true); }
   },
   async restore(el) {
