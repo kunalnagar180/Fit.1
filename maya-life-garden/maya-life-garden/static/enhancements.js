@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  if (!NAV.some(item => item[0] === "todo")) NAV.push(["todo", "☑️", "Daily To-Do"]);
+  if (!NAV.some(item => item[0] === "todo")) { const at = NAV.findIndex(item => item[0] === "habits"); NAV.splice(at < 0 ? NAV.length : at + 1, 0, ["todo", "☑️", "Daily To-Do"]); }
 
   PAGES.todo = function () {
     const d = today();
