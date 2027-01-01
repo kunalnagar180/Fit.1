@@ -28,3 +28,16 @@ body[data-theme=purple] #main{max-width:none;padding:0 22px 76px 22px;margin-lef
 @media(max-width:1250px){.ref-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.ref-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.ref-mood{grid-column:span 2}.ref-middle{grid-template-columns:1fr 1fr}}
 @media(max-width:850px){body[data-theme=purple] #main{margin-left:0;padding:58px 8px 70px}.ref-dashboard{padding:12px 6px}.ref-welcome{margin:4px 4px 15px}.ref-date{min-width:0}.ref-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ref-middle{grid-template-columns:1fr}.ref-quote{padding:12px 18px}.ref-quote span{font-size:28px}.ref-progress-body{gap:12px}.ref-donut{width:115px;height:115px}.ref-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.ref-features{grid-template-columns:repeat(2,minmax(0,1fr))}.ref-player{left:0;padding:7px 10px}.ref-player em{display:none}}
 @media(max-width:520px){.ref-welcome{display:block}.ref-date{display:inline-block;margin-top:10px}.ref-stats{grid-template-columns:1fr}.ref-stat{min-height:78px}.ref-tiles{grid-template-columns:1fr}.ref-mood{grid-column:auto}.ref-features{grid-template-columns:1fr 1fr}.ref-feature{min-height:120px}.ref-progress-body{align-items:flex-start;flex-direction:column}.ref-player .ref-track,.ref-player .ref-controls{display:none}}
+
+/* Reference sidebar finish */
+body[data-theme=purple] #nav{width:232px;padding:14px 12px 16px}
+body[data-theme=purple] #nav .brand{font-size:24px;gap:10px;padding:10px 8px 18px}
+body[data-theme=purple] #nav .brand span{font-size:0;display:inline-grid;place-items:center;width:42px;height:42px;flex:none}
+body[data-theme=purple] #nav .brand span:before{content:"✿";font-size:39px;line-height:1;color:#dc8aff;text-shadow:0 0 9px #c35cff,0 0 22px #8b35e9}
+body[data-theme=purple] #nav .brand b{font:26px var(--serif);color:#f8eaff}
+body[data-theme=purple] #nav a{padding:10px 12px;min-height:39px;font:15px var(--serif);gap:12px}
+body[data-theme=purple] #nav a span{font-size:17px;width:22px;text-align:center}
+body[data-theme=purple] #nav:after{content:"Dream Big...\\A Grow Always...\\A\\A ✿";white-space:pre-wrap;display:block;margin-top:auto;padding:18px 12px 16px;border:1px solid #a855f777;border-radius:14px;color:#e6c5ff;text-align:center;font:italic 19px/1.5 var(--serif);background:radial-gradient(ellipse at bottom,#712ba955,transparent 70%),#160d27}
+body[data-theme=purple] #main{margin-left:232px}
+.ref-player{left:232px}
+@media(max-width:850px){body[data-theme=purple] #main{margin-left:0}.ref-player{left:0}}
