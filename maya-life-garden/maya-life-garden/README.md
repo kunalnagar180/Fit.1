@@ -1,5 +1,7 @@
 # Fit.1 — Personal Life Dashboard
 
+A cinematic, purple night-garden desktop planner. The home screen includes the animated garden scene, daily focus checklist, habits, water, mood, sleep, goals, reading and upcoming events.
+
 ## Run it (VS Code terminal, inside this folder)
     python server.py
 Your browser opens at http://localhost:8600. Keep the terminal open while using the app. Ctrl+C stops it.
@@ -15,6 +17,7 @@ There is nothing to install: it needs only Python 3.9 or newer. There is no buil
 
 ## Core Fit.1 features
 - Habits: add, edit, complete, reset, reorder, timers, past-day logs and streaks.
+- Daily To-Do: create and complete daily targets from the home dashboard or the dedicated checklist.
 - Goals: create goals, update numeric progress or milestone progress, complete and archive.
 - Water: quick-add 250 ml or 500 ml, custom amounts, undo the last entry, view the log, and reset today's entries (with confirmation).
 - Journal: save dated entries, mood, energy, reflections and gratitude.
@@ -22,7 +25,7 @@ There is nothing to install: it needs only Python 3.9 or newer. There is no buil
 - Mood: save daily mood check-ins.
 - Calendar: add, edit and view dated events.
 - Settings: save your name, theme, daily water target and sleep target.
-- Additional existing sections: life balance, breathing, bookshelf, money log, vision board, notes, Sunday reset, progress charts, reminders, export/import and backups.
+- Additional sections: life balance, breathing, bookshelf, money log, vision board, notes, Sunday reset, progress charts, daily browser reminders, export/import and backups.
 
 ## Limits
 - Laptop-first, single user, local-only edition. No login, cloud sync or phone app.
