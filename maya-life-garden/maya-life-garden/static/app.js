@@ -185,8 +185,8 @@ const ACTIONS = {
   remove(el) { if (confirm("Delete this entry?")) del(el.dataset.c, el.dataset.id); },
   collapse: () => setCfg({nav: !cfg().nav}),
   quick() {
-    openForm("Quick add", [{name: "what", label: "What would you like to add?", type: "select", options: ["Glass of water", "Habit", "Goal", "Note", "Event", "Book", "Money entry", "Journal entry"]}],
-      v => { setTimeout(() => ({"Glass of water": () => ACTIONS.pour({dataset: {ml: cfg().glass}}), Habit: () => editHabit(), Goal: () => editGoal(), Note: () => editNote(), Event: () => editEvent(), Book: () => editBook(), "Money entry": () => editMoney(), "Journal entry": () => { view.journalDate = today(); location.hash = "journal"; }})[v.what]()); });
+    openForm("Quick add", [{name: "what", label: "What would you like to add?", type: "select", options: ["Glass of water", "Habit", "Daily target", "Goal", "Note", "Event", "Book", "Money entry", "Journal entry"]}],
+      v => { setTimeout(() => ({"Glass of water": () => ACTIONS.pour({dataset: {ml: cfg().glass}}), Habit: () => editHabit(), "Daily target": () => ACTIONS.addTodo(), Goal: () => editGoal(), Note: () => editNote(), Event: () => editEvent(), Book: () => editBook(), "Money entry": () => editMoney(), "Journal entry": () => { view.journalDate = today(); location.hash = "journal"; }})[v.what]()); });
   },
   async notify() { if (!("Notification" in window)) return toast("This browser has no notifications.", true); toast("Notifications: " + await Notification.requestPermission()); },
   async backupNow() {
