@@ -1,6 +1,6 @@
 # Fit.1 — Laptop Life Planner
 
-Fit.1 is now being developed as a laptop-first personal life planner. It runs locally on your Windows laptop and stores your records in a local database file.
+Fit.1 is a laptop-first personal life planner with a cinematic purple night-garden interface, animated scenery and locally saved personal dashboards. It runs locally on your Windows laptop and stores your records in a local database file.
 
 ## Start on Windows
 1. Install Python 3.9 or newer.
