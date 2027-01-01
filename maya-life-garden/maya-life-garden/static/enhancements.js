@@ -104,7 +104,7 @@ PAGES.today = function () {
   const bars = weekly.map((v,i)=>`<i style="height:${Math.max(8,v*12)}px" title="${fmt(lastDays(7)[i])}: ${v?MOODS[v-1][1]:"No mood"}"></i>`).join("");
   const feature = (href, icon, title, subtitle, art) => `<a class="ref-feature ${art}" href="#${href}"><div class="ref-feature-copy"><b>${icon} ${title}</b><small>${subtitle}</small><span>Open ${title} →</span></div></a>`;
   return `<div class="ref-dashboard">
-    <div class="ref-backdrop" aria-hidden="true">${scene()}</div>
+    <div class="ref-backdrop" aria-hidden="true"></div>
     <header class="ref-welcome"><div><h1>${greeting}, ${name}!</h1><p>Keep going. You're doing amazing! 💜</p></div><div class="ref-date"><b>▦ &nbsp;${dateText}</b><small>Day ${Math.floor((parseDay(d)-new Date(d.slice(0,4)+"-01-01"))/86400000)+1} · ${pct}% daily progress ✨</small></div></header>
     <section class="ref-stats">
       <a href="#habits" class="ref-stat"><span>🌸</span><div><small>Habit Streak</small><b>${streakOf(anyDone)} Days</b><em>▲ ${hdone} completed today</em></div></a>
