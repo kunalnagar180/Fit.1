@@ -39,8 +39,7 @@ today() {
   <span class="pill modes">${[["auto", "A"], ["dawn", "🌅"], ["day", "☀️"], ["dusk", "🌇"], ["night", "🌙"]].map(([v, l]) => `<button class="${c.scene === v ? "on" : ""}" data-act="scene" data-v="${v}" aria-label="${v} scene">${l}</button>`).join("")}</span></div></section>
   <div class="dash top-row">${habitsPanel()}<div class="stack">${waterCard()}${feelCard()}</div></div>
   ${dayStrip()}
-  <div class="dash two-one">${todoPanel}<div class="stack">${shelf()}${nextEvent()}</div></div>
-  <div class="dash three">${sleepCard()}${balanceCard()}${goalsPreview()}</div>
+  ${todoPanel}
   <div class="dash three">${forestCard()}${breatheCard()}<section class="card consistency"><header><h2>Consistency</h2><a class="muted" href="#progress">Last 20 weeks</a></header>${heatmap(20)}</section></div>
   <div class="dash three">${goalsPreview()}${visionPreview()}${nextEvent()}</div>`;
 },
