@@ -41,3 +41,9 @@ body[data-theme=purple] #nav:after{content:"Dream Big...\\A Grow Always...\\A\\A
 body[data-theme=purple] #main{margin-left:232px}
 .ref-player{left:232px}
 @media(max-width:850px){body[data-theme=purple] #main{margin-left:0}.ref-player{left:0}}
+
+body[data-theme=purple].narrow #nav{width:62px;padding-left:8px;padding-right:8px}
+body[data-theme=purple].narrow #nav .brand b,body[data-theme=purple].narrow #nav .brand span,body[data-theme=purple].narrow #nav:after,body[data-theme=purple].narrow #nav .quick b,body[data-theme=purple].narrow #nav a b{display:none}
+body[data-theme=purple].narrow #nav .brand button{margin:auto}
+body[data-theme=purple].narrow #main{margin-left:62px}
+body[data-theme=purple].narrow .ref-player{left:62px}
