@@ -47,3 +47,28 @@ body[data-theme=purple].narrow #nav .brand b,body[data-theme=purple].narrow #nav
 body[data-theme=purple].narrow #nav .brand button{margin:auto}
 body[data-theme=purple].narrow #main{margin-left:62px}
 body[data-theme=purple].narrow .ref-player{left:62px}
+
+/* Scenic image backdrop and reference-density pass */
+.ref-dashboard{min-height:calc(100vh - 66px);padding:16px 12px 8px}
+.ref-backdrop{background:#0b071b url("fit1-reference-nightscape.webp") center 46%/cover no-repeat}
+.ref-backdrop:after{background:linear-gradient(90deg,#09061572,#0b07161c 55%,#0a07171c),linear-gradient(0deg,#080611c9 0%,transparent 34%,#08061118 100%)}
+.ref-backdrop .scene{display:none}
+.ref-welcome{margin:2px 8px 17px}
+.ref-stats{margin-bottom:14px;gap:10px}
+.ref-stat{min-height:96px;padding:12px 11px}
+.ref-middle{min-height:178px;margin-bottom:12px;gap:14px}
+.ref-quote{padding:22px 26px}
+.ref-quote span{font-size:32px}
+.ref-progress{padding:12px 16px}
+.ref-donut{width:132px;height:132px}
+.ref-tiles{margin-bottom:12px;gap:10px}
+.ref-tile,.ref-mood{min-height:98px}
+.ref-features{gap:10px;margin-bottom:8px}
+.ref-feature{min-height:118px}
+@media(min-width:1450px) and (min-height:820px){
+ .ref-dashboard{padding-top:14px}
+ .ref-welcome{margin-bottom:14px}
+ .ref-middle{min-height:165px}
+ .ref-donut{width:124px;height:124px}
+ .ref-feature{min-height:112px}
+}
