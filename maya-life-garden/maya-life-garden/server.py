@@ -16,7 +16,7 @@ from datetime import datetime
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-APP_DIR = Path(__file__).resolve().parent
+APP_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 # Kept outside the project folder so replacing the code never deletes your data
 DATA_DIR = Path(os.environ.get("MAYA_DATA") or Path.home() / "MayaLifeGarden")
 DB = DATA_DIR / "garden.db"
